@@ -1,21 +1,31 @@
-Auto Device Reset
+# Auto Device Reset
 
-Auto Device Reset is a Python program that automates the process of resetting a network device when it stops responding to pings. The program uses the ping command to continuously ping the device until it responds, and then uses SSH to log into the device and execute the set-default command to reset it.
-Requirements
+Auto Device Reset is a Python utility that monitors a network device via `ping` and resets it over SSH (`set-default`) when it responds.
 
-    Python 3.x
-    Paramiko (can be installed via pip install paramiko)
+## Requirements
 
-Usage
+- Python 3.x
+- Paramiko (`pip install paramiko`)
+- The target device's SSH host key added to your system `known_hosts` (e.g. via `ssh-keyscan`)
 
-    Clone this repository to your local machine.
-    Open auto_device_reset.py in a text editor and modify the device_ip, ssh_username, and ssh_password variables to match your network device's IP address and login credentials.
-    Run the program by typing python auto_device_reset.py in the terminal.
-    The program will continuously ping the device until it responds, and then reset the device using SSH. It will continue this loop until the program is interrupted (e.g. by pressing Ctrl + C).
+## Usage
 
-Contributing
+Set the target device and credentials via environment variables:
 
-If you'd like to contribute to this project, feel free to submit a pull request or open an issue.
-License
+```bash
+export DEVICE_IP="192.168.1.10"
+export SSH_USERNAME="your_username"
+export SSH_PASSWORD="your_password"
+python3 auto_device_reset.py
+```
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+The script pings the device every 5 seconds until interrupted with `Ctrl+C`.
+
+## Security Notes
+
+- Credentials are read strictly from environment variables rather than hardcoded in source.
+- SSH host keys are verified against your system `known_hosts` (`RejectPolicy`).
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
